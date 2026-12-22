@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coach Hybride WOD</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --primary: #ff4757;
+            --text: #f1f2f6;
+            --text-sec: #7bed9f;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header, section, .card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        .grid-planning {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            text-align: center;
+        }
+        .day {
+            background: var(--bg);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .highlight {
+            color: var(--text-sec);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Mon Coach Hybride</h1>
+        <p>Progression & WOD adaptatifs</p>
+    </header>
+
+    <section id="planning">
+        <h2>Planning Hebdomadaire</h2>
+        <div class="grid-planning">
+            <div class="day">Lun<br><span class="highlight">Force</span></div>
+            <div class="day">Mar<br><span class="highlight">WOD</span></div>
+            <div class="day">Mer<br>Repos</div>
+            <div class="day">Jeu<br><span class="highlight">Hybride</span></div>
+            <div class="day">Ven<br><span class="highlight">Force</span></div>
+        </div>
+    </section>
+
+    <div class="card">
+        <h2>Session du Jour</h2>
+        <button class="btn" onclick="generateSession()">Générer / Adapter la séance</button>
+        <div id="session-output" style="margin-top: 15px;"></div>
+    </div>
+</div>
+
+<script>
+function generateSession() {
+    const output = document.getElementById('session-output');
+    output.innerHTML = `
+        <h3>Focus : Haut du Corps / Hypertrophie</h3>
+        <p>Bloc Force : Développé Couché - 4x8 à 75%</p>
+        <p>Bloc WOD : EMOM 15 min (Haltères 10kg)</p>
+    `;
+}
+</script>
+
+</body>
+</html>
